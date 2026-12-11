@@ -3,7 +3,7 @@
 FROM node:26-alpine3.24 AS node
 
 # Not distroless -- sh is needed for docker exec and for HEALTHCHECK's CMD-SHELL.
-FROM alpine:3.24 AS base
+FROM alpine:3.25 AS base
 RUN apk -U upgrade --no-cache && apk add --no-cache libstdc++ libatomic
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 WORKDIR /usr/src/app
