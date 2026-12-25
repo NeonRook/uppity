@@ -49,7 +49,7 @@ jobs:
       # the v3 CLI dropped the "New tag:" line it parsed.
       - name: Select mode
         id: select-mode
-        uses: changesets/action/select-mode@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action/select-mode@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
 
       - name: Read package version
         id: version
@@ -79,7 +79,7 @@ jobs:
           paraglide: "false"
 
       - name: Open or update the version pull request
-        uses: changesets/action/version@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action/version@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           script: pnpm changeset:version
           pr-title: "chore: version packages"
@@ -143,7 +143,7 @@ jobs:
       # create-github-releases and defaults it to true, so leaving it off would have
       # tagged from wherever this step ran regardless of the setting below.
       - name: Push the git tag
-        uses: changesets/action/publish@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action/publish@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           script: pnpm changeset:tag
           push-git-tags: true
